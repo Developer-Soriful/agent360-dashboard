@@ -28,10 +28,6 @@ const SidebarMenu = () => {
     { label: "Settings", key: "/settings", icon: <SettingOutlined /> },
   ];
 
-  const handleClick = ({ key }) => {
-    navigate(key);
-  };
-
   return (
     <div
       style={{

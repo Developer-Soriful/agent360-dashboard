@@ -9,19 +9,30 @@ import {
   Button,
 } from "antd";
 import { useState } from "react";
-import { ArrowUpOutlined, ArrowDownOutlined } from "@ant-design/icons";
+import {
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  MenuUnfoldOutlined,
+} from "@ant-design/icons";
 import { IoIosArrowDown, IoMdNotificationsOutline } from "react-icons/io";
 import { IoSettingsOutline } from "react-icons/io5";
 import WithdrawalsChart from "../components/WithdrawalsChart";
 import { UserOutlined } from "@ant-design/icons";
 import NotificationPanel from "../components/NotificationPanel";
 import { GoDotFill } from "react-icons/go";
+import NotificationPanelMobile from "../components/NotificationPanelMobile";
 
 const { Title, Text } = Typography;
 const { RangePicker } = DatePicker;
 
 const Dashboard = () => {
+  const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Credio13");
+  const handleNotification = () => {
+    setIsNotificationOpen(!isNotificationOpen);
+  };
+  console.log(isNotificationOpen);
+
   const tabItems = [
     "Credio1",
     "Credio2",
@@ -87,10 +98,18 @@ const Dashboard = () => {
       <div className="bg-[#f4f4f4] px-4">
         {/* Top Section */}
         <div className="bg-white h-full px-4 ">
-          <div className="flex justify-between items-center py-4">
-            <Title level={4} className="px-[22px] ">
-              Hi, welcome Roberta!
-            </Title>
+          <div className="flex justify-between gap-4 items-center py-4">
+            <div
+              className="lg:hidden cursor-pointer"
+              onClick={handleNotification}
+            >
+              <NotificationPanelMobile />
+            </div>
+            <div className="hidden lg:block">
+              <Title level={4} className="px-[22px] ">
+                Hi, welcome Roberta!
+              </Title>
+            </div>
             <div className="flex items-center justify-around gap-[84px]">
               <RangePicker />
               <div className="flex gap-1 text-[28px] *:cursor-pointer *:hover:shadow-xl *:rounded-full ">
@@ -147,7 +166,7 @@ const Dashboard = () => {
             })}
           />
         </div>
-        <div className="flex mt-4">
+        <div className="flex flex-col lg:flex-row mt-4">
           <div>
             {/* Cards Grid */}
             <Row gutter={[6, 6]}>
@@ -157,11 +176,11 @@ const Dashboard = () => {
                 </Col>
               ))}
             </Row>
-            <div className="flex mt-2 gap-4">
-              <div className="w-3/4 bg-white rounded-lg ">
+            <div className="flex flex-col lg:flex-row mt-2 gap-4">
+              <div className="w-full lg:w-3/4 bg-white rounded-lg ">
                 <WithdrawalsChart />
               </div>
-              <div className="flex flex-col gap-4 w-1/4">
+              <div className="flex flex-col gap-4 w-full lg:w-1/4">
                 <div className=" flex flex-col justify-center items-center bg-white rounded-lg shadow-md p-6 h-full">
                   <div className="flex justify-between items-center mb-4">
                     <span className="text-gray-600 text-sm">
@@ -209,7 +228,7 @@ const Dashboard = () => {
               </div>
             </div>
           </div>
-          <div className="pl-4">
+          <div className="p-0 lg:pl-4">
             <NotificationPanel />
           </div>
         </div>

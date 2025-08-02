@@ -5,7 +5,6 @@ import {
   ArrowRightOutlined,
 } from "@ant-design/icons";
 
-// এখানে আপনার ডেটা অপরিবর্তিত থাকবে।
 const notificationsData = [
   {
     id: 1,

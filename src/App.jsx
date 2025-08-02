@@ -6,7 +6,10 @@ const App = () => {
     <div>
       {/* this is for left side bar  */}
       <div className="flex h-screen">
-        <SidebarMenu />
+        <div className="hidden lg:block w-1/4 ">
+          {/* this is side bar  */}
+          <SidebarMenu />
+        </div>
         <div className="w-full">
           <main className="w-full">
             <Outlet />
